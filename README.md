@@ -46,4 +46,4 @@ URL    : https://deprem.afad.gov.tr/apiv2/event/filter
 5. KURULUM VE ÇALIŞTIRMA
 ```bash
 pip install matplotlib requests
-python main.py
+python deprem.py
