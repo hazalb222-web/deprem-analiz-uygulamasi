@@ -6,7 +6,7 @@ import re
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from datetime import datetime, timedelta
-#modüller için yapay  zeka kullandım
+
 turkiyedeki_iller = [
     "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan",
     "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu",
@@ -18,7 +18,6 @@ turkiyedeki_iller = [
     "Sakarya", "Samsun", "Şanlıurfa", "Siirt", "Sinop", "Sivas", "Şırnak", "Tekirdağ", "Tokat",
     "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak"
 ]
-#il listesini internetten aldım
 conn = connect("deprem_data.db")
 cur = conn.cursor()
 
@@ -33,8 +32,7 @@ CREATE TABLE IF NOT EXISTS Earthquakes (
 )""")
 conn.commit()
 
-url = "https://deprem.afad.gov.tr/apiv2/event/filter" #API bağlantısı için yapay zeka kullandım
-
+url = "https://deprem.afad.gov.tr/apiv2/event/filter" 
 def il_bul(yer_metni):
     bulunan = re.search(r'\((.*?)\)', yer_metni)
     if bulunan:
